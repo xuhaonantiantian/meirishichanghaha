@@ -16,7 +16,7 @@
 
 <meta http-equiv="Expires" content="0">
 
-<title>2026年12月18日 市场数据看板 | 呆呆</title>
+<title>2026年12月21日 市场数据看板 | 呆呆</title>
 
 <style>
 
@@ -1039,10 +1039,7 @@
 <script>
 // 零闪烁 Tab 激活：在 <body> 渲染前确定默认 Tab
 (function(){
-  var n=new Date(),d=n.getDay(),t=n.getHours()*60+n.getMinutes(),s='close';
-  if(d!==0&&d!==6){if(t<570)s='preopen';else if(t<=690)s='morning';else if(t<780)s='midday';else if(t<=900)s='afternoon'}
-  var active=(s==='morning'||s==='afternoon')?'live':(s==='midday'?'midday':'close');
-  document.documentElement.setAttribute('data-active-tab',active);
+  document.documentElement.setAttribute('data-active-tab','midday');
 })();
 </script>
 
@@ -1060,12 +1057,12 @@
 
     <h1>📊 市场数据看板</h1>
 
-    <div class="subtitle" id="header-subtitle">🌅 午间休市 — 午盘分析已更新</div>
+    <div class="subtitle" id="header-subtitle">🧊 午间休市 — 午盘分析已更新</div>
 
     <div class="meta">
 
-      <span>📅 2026年12月18日（星期五）</span>
-      <span style="font-size:11px;color:#666;background:#f0f2f5;padding:2px 8px;border-radius:4px;margin-left:6px;">🧊 午盘</span>
+      <span>📅 2026年12月21日（星期一）</span>
+      <span style="font-size:11px;color:#666;background:#f0f2f5;padding:2px 8px;border-radius:4px;margin-left:6px;">🧊 午间休市</span>
 
       <span>📈 数据来源：腾讯自选股</span>
 
@@ -1079,12 +1076,11 @@
 
   <!-- Summary Banner -->
 
-      <div class="summary-banner" id="summary-banner" style="border-left-color:#3498db;background:#f0f7ff;">
-    <span class="tag">🟥 深度回调</span>
-    <span class="summary-text">📊 震荡收盘：上证-0.13%、深证-0.77%、科创50+0.15%。交通运输+0.77%全天领涨，汽车-1.66%垫底。数据更新：2026年12月18日（星期五） 14:23</span>
-    <div class="detail-text">全日收盘数据已刷新。行业排名为收盘时刻快照，完整分析由自动化在15:10/16:10产出。</div>
+      <div class="summary-banner" id="summary-banner" style="border-left-color:#e74c3c;background:#fff5f5;">
+    <span class="tag">🔴 科技全面反攻</span>
+    <span class="summary-text">午盘A股全线上涨：上证+0.35%报3632.42、深证+1.30%、创业板+1.65%、科创50+0.19%。计算机+5.23%领涨全行业（信创概念批量涨停），传媒+3.80%、国防军工+2.89%、汽车+2.28%、机械设备+2.22%紧随其后。港股表现更强——恒生科技+2.86%、恒生指数+0.88%。两市午盘成交约9000亿。仅食品饮料-1.18%/公用事业-0.71%/煤炭-0.67%等防御红利板块逆势回落，呈现典型的「科技进攻、防御退潮」格局。</span>
+    <div class="detail-text">核心驱动：信创+软件主线爆发（计算机+5.23%，三六零/中国长城/太极股份等批量涨停）→ 港股科技共振走强（恒科+2.86%，AI应用+量子密码概念活跃）→ 国防军工放量反攻（航空装备+4.33%）→ 防御红利板块退潮（食品饮料/公用事业/煤炭/银行全线回落）→ 全市场普涨但分化仍存（31行业中约25个上涨）。</div>
   </div>
-
 
 
   <!-- Tabs -->
@@ -1093,7 +1089,7 @@
 
     <button class="tab-btn" onclick="switchTab('live', this)" data-tab="live">📊 实时行情 <span class="tab-badge live">⚡实时</span></button>
 
-    <button class="tab-btn" onclick="switchTab('midday', this)" data-tab="midday">🌅 午盘分析 <span class="tab-badge live">⚡实时</span></button>
+    <button class="tab-btn" onclick="switchTab('midday', this)" data-tab="midday">🌅 午盘分析 <span class="tab-badge close">🧊午盘</span></button>
 
     <button class="tab-btn" onclick="switchTab('close', this)" data-tab="close">☀️ 收盘分析 <span class="tab-badge close">📊收盘</span></button>
 
@@ -1109,12 +1105,12 @@
     <div class="card" style="margin-bottom:20px;">
       <h3>📉 主流指数 <span style="font-size:11px;color:#e74c3c;background:#ffe0e0;padding:2px 6px;border-radius:3px;" id="live-idx-badge">⚡ 实时</span></h3>
       <div class="index-grid">
-        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">上证指数</div><div class="index-price" id="f-price-sh000001">3,611.28</div><div class="index-change" id="f-pct-sh000001">--</div><div class="index-time" id="f-time-sh000001">更新 14:23</div></div>
-        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">深证成指</div><div class="index-price" id="f-price-sz399001">10,730.38</div><div class="index-change" id="f-pct-sz399001">--</div><div class="index-time" id="f-time-sz399001">更新 14:23</div></div>
-        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">创业板指</div><div class="index-price" id="f-price-sz399006">2,344.29</div><div class="index-change" id="f-pct-sz399006">--</div><div class="index-time" id="f-time-sz399006">更新 14:23</div></div>
-        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">科创50</div><div class="index-price" id="f-price-sh000688">1,342.11</div><div class="index-change" id="f-pct-sh000688">--</div><div class="index-time" id="f-time-sh000688">更新 14:23</div></div>
-        <div class="index-card"><span class="market-tag hk-share">港股</span><div class="index-name">恒生指数</div><div class="index-price" id="f-price-hkHSI">21,974.66</div><div class="index-change" id="f-pct-hkHSI">--</div><div class="index-time" id="f-time-hkHSI">更新 14:23</div></div>
-        <div class="index-card"><span class="market-tag hk-share">港股</span><div class="index-name">恒生科技</div><div class="index-price" id="f-price-hkHSTECH">3,536.13</div><div class="index-change" id="f-pct-hkHSTECH">--</div><div class="index-time" id="f-time-hkHSTECH">更新 14:23</div></div>
+        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">上证指数</div><div class="index-price" id="f-price-sh000001">--</div><div class="index-change" id="f-pct-sh000001">--</div><div class="index-time" id="f-time-sh000001"></div></div>
+        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">深证成指</div><div class="index-price" id="f-price-sz399001">--</div><div class="index-change" id="f-pct-sz399001">--</div><div class="index-time" id="f-time-sz399001"></div></div>
+        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">创业板指</div><div class="index-price" id="f-price-sz399006">--</div><div class="index-change" id="f-pct-sz399006">--</div><div class="index-time" id="f-time-sz399006"></div></div>
+        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">科创50</div><div class="index-price" id="f-price-sh000688">--</div><div class="index-change" id="f-pct-sh000688">--</div><div class="index-time" id="f-time-sh000688"></div></div>
+        <div class="index-card"><span class="market-tag hk-share">港股</span><div class="index-name">恒生指数</div><div class="index-price" id="f-price-hkHSI">--</div><div class="index-change" id="f-pct-hkHSI">--</div><div class="index-time" id="f-time-hkHSI"></div></div>
+        <div class="index-card"><span class="market-tag hk-share">港股</span><div class="index-name">恒生科技</div><div class="index-price" id="f-price-hkHSTECH">--</div><div class="index-change" id="f-pct-hkHSTECH">--</div><div class="index-time" id="f-time-hkHSTECH"></div></div>
       </div>
     </div>
 
@@ -1273,23 +1269,23 @@
     <div class="card" style="margin-bottom:20px;">
       <h3>🔍 午盘五大驱动因素</h3>
       <ol class="cause-list">
-<li><strong>AI/半导体板块集体暴跌，通信-10.51%电子-8.48%领跌全场：</strong>通信板块暴跌10.51%，电子-8.48%，AI算力/光模块/半导体产业链全面溃退。前期涨幅过大+获利盘集中兑现+外部利空共振，科技成长遭遇年内最大单日调整。上证▼ 3.29%、深证▼ 5.65%、创业板▼ 7.31%均深度回调。</li>
-<li><strong>个股普跌，全市场仅407家上涨vs 5074家下跌：</strong>全市场上涨家数仅407家（占比7%），下跌5074家，涨停24家、跌停169家。恐慌情绪集中释放，过去一年仅26%交易日处于该情绪区间。</li>
-<li><strong>恒指▼ 2.56% / 恒科▼ 5.07%同步承压，港股科技大幅回调：</strong>恒生指数跌2.56%，恒生科技跌5.07%。A股下跌情绪波及港股，中概/互联网板块同样遭遇抛压。</li>
-<li><strong>银行+0.62%唯一收红，高股息防御成资金避风港：</strong>银行板块逆势收涨+0.62%，公用事业-0.10%、煤炭-0.29%、石油石化-0.35%，传统高股息防御板块跌幅远小于大盘。资金从科技成长全面切换至低估值防御。</li>
-<li><strong>放量下跌，成交额20987.66亿（较上日++2561.42亿）：</strong>成交额较上日明显放大，恐慌盘/止损盘集中涌出。资金从科技/成长板块大幅流出，高股息/银行/公用事业成为短期避风港。市场需等待恐慌情绪释放后的企稳信号。</li>
+        <li><strong>信创+软件主线全面爆发，计算机+5.23%冠绝31行业：</strong>计算机板块午盘收涨+5.23%，为全行业唯一涨超5%的方向。三六零涨停、中国长城+9.98%、太极股份+9.99%、神州信息+9.98%等信创概念批量封板。消息面上国产软件替代、数据要素政策预期升温，叠加后量子密码(+11.12%)、电子签名(+10.67%)等前沿概念共振，资金集中涌入科技软端。与硬科技（电子+1.26%）形成鲜明对比，市场对「软件替代+数据安全」逻辑的认可度显著高于「硬件制造」。</li>
+        <li><strong>港股科技共振走强，恒生科技+2.86%领涨主流指数：</strong>恒生科技午盘收涨+2.86%，为六大指数之最，恒生指数+0.88%。AI应用、中概互联网情绪回暖，南下资金持续净流入，外资对H股科技估值的认可度回升。港股与A股科技软端形成共振，说明本轮反弹并非单一市场情绪，而是全球科技风险偏好修复的一部分。</li>
+        <li><strong>国防军工+2.89%放量反攻，航空装备Ⅱ+4.33%居二级行业前列：</strong>军工板块午盘涨2.89%，航空装备Ⅱ细分+4.33%，三角防务(+12.89%)、航发系个股活跃。地缘博弈预期+产业订单落地预期双重催化，叠加前期超跌后的估值修复，军工板块成交额显著放大。这已是连续第二周军工跑赢大盘，资金对「确定性成长+政策催化」方向的配置意愿增强。</li>
+        <li><strong>汽车+2.28%、机械设备+2.22%同步走强，高端制造轮动补涨：</strong>汽车板块受益于智能驾驶产业催化，机械设备在工程机械出口数据改善预期下放量上行。与计算机/传媒/军工共同构成今日「科技+高端制造」的进攻主线，市场风险偏好明显回升，从前期「红利防御」切换到「成长进攻」。</li>
+        <li><strong>防御红利板块逆势退潮——食品饮料/公用事业/煤炭/银行全线回落：</strong>食品饮料-1.18%、公用事业-0.71%、煤炭-0.67%、农林牧渔-0.56%、银行-0.40%包揽跌幅前列。资金从前期避险的高股息、消费白马中撤出，转向弹性更大的科技成长。两市午盘成交约9000亿，较前期有所活跃，但增量资金仍显克制，普涨背后分化仍存（31行业中约25个上涨、6个下跌）。</li>
       </ol>
     </div>
 
     <div class="card" style="margin-bottom:20px;">
       <h3>📉 主流指数 <span style="font-size:11px;color:#666;background:#f0f2f5;padding:2px 6px;border-radius:3px;">🧊 截止 A股 11:30 / 港股 12:00</span></h3>
       <div class="index-grid">
-<div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">上证指数</div><div class="index-price">3,754.85</div><div class="index-change down">▼ 3.29%</div></div>
-<div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">深证成指</div><div class="index-price">13,670.61</div><div class="index-change down">▼ 5.65%</div></div>
-<div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">创业板指</div><div class="index-price">3,422.67</div><div class="index-change down">▼ 7.31%</div></div>
-<div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">科创50</div><div class="index-price">1,709.18</div><div class="index-change down">▼ 7.46%</div></div>
-<div class="index-card"><span class="market-tag hk-share">港股</span><div class="index-name">恒生指数</div><div class="index-price">24,367.58</div><div class="index-change down">▼ 2.56%</div></div>
-<div class="index-card"><span class="market-tag hk-share">港股</span><div class="index-name">恒生科技</div><div class="index-price">4,589.52</div><div class="index-change down">▼ 5.07%</div></div>
+        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">上证指数</div><div class="index-price">3,632.42</div><div class="index-change up">▲ 0.35%</div></div>
+        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">深证成指</div><div class="index-price">10,862.37</div><div class="index-change up">▲ 1.30%</div></div>
+        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">创业板指</div><div class="index-price">2,376.97</div><div class="index-change up">▲ 1.65%</div></div>
+        <div class="index-card"><span class="market-tag a-share">A股</span><div class="index-name">科创50</div><div class="index-price">1,346.39</div><div class="index-change up">▲ 0.19%</div></div>
+        <div class="index-card"><span class="market-tag hk-share">港股</span><div class="index-name">恒生指数</div><div class="index-price">22,201.26</div><div class="index-change up">▲ 0.88%</div></div>
+        <div class="index-card"><span class="market-tag hk-share">港股</span><div class="index-name">恒生科技</div><div class="index-price">3,654.23</div><div class="index-change up">▲ 2.86%</div></div>
       </div>
     </div>
 
@@ -1298,31 +1294,31 @@
         <h3>🔺 涨幅 TOP 5 <span style="font-size:11px;color:#666;background:#f0f2f5;padding:2px 6px;border-radius:3px;">🧊 截止 11:30</span></h3>
         <div style="overflow-x:auto;"><table>
           <tr><th>排名</th><th>行业</th><th>涨跌幅</th><th>异动原因</th></tr>
-<tr class="sector-row"><td rowspan="2">1</td><td>银行</td><td class="sector-up">▲ 0.62%</td><td><span class="reason-badge">高股息防御属性凸显，资金避险首选</span></td></tr>
-<tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">天弘中证银行ETF联接C(001595)</span></td></tr>
-<tr class="sector-row"><td rowspan="2">2</td><td>公用事业</td><td class="sector-up">▲ -0.1%</td><td><span class="reason-badge">逆周期防御板块，水电燃气刚需支撑</span></td></tr>
-<tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">华夏公用事业ETF联接C(022873)</span></td></tr>
-<tr class="sector-row"><td rowspan="2">3</td><td>煤炭</td><td class="sector-up">▲ -0.29%</td><td><span class="reason-badge">低估值+高股息，资金从成长板块切换</span></td></tr>
-<tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">富国中证煤炭指数(LOF)C(013275)</span></td></tr>
-<tr class="sector-row"><td rowspan="2">4</td><td>石油石化</td><td class="sector-up">▲ -0.35%</td><td><span class="reason-badge">地缘扰动叠加油价企稳，资源股相对抗跌</span></td></tr>
-<tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">广发中证全指能源ETF联接C(001460)</span></td></tr>
-<tr class="sector-row"><td rowspan="2">5</td><td>交通运输</td><td class="sector-up">▲ -0.93%</td><td><span class="reason-badge">物流/航运旺季基本面支撑，跌幅小于大盘</span></td></tr>
-<tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">暂无对应指数基金</span></td></tr>
+          <tr class="sector-row"><td rowspan="2">1</td><td>计算机</td><td class="sector-up">▲ 5.23%</td><td><span class="reason-badge">信创+软件主线爆发，三六零/中国长城/太极股份批量涨停</span></td></tr>
+          <tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">天弘中证计算机ETF联接C(001630)</span></td></tr>
+          <tr class="sector-row"><td rowspan="2">2</td><td>传媒</td><td class="sector-up">▲ 3.80%</td><td><span class="reason-badge">数字媒体+影视院线活跃，人民网领涨</span></td></tr>
+          <tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">广发中证传媒ETF联接C(004753)</span></td></tr>
+          <tr class="sector-row"><td rowspan="2">3</td><td>国防军工</td><td class="sector-up">▲ 2.89%</td><td><span class="reason-badge">航空装备Ⅱ+4.33%，三角防务领涨</span></td></tr>
+          <tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">富国中证军工指数(LOF)C(013035)</span></td></tr>
+          <tr class="sector-row"><td rowspan="2">4</td><td>汽车</td><td class="sector-up">▲ 2.28%</td><td><span class="reason-badge">智能汽车放量上行，板块普涨</span></td></tr>
+          <tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">天弘中证智能汽车指数发起式C(010956)</span></td></tr>
+          <tr class="sector-row"><td rowspan="2">5</td><td>机械设备</td><td class="sector-up">▲ 2.22%</td><td><span class="reason-badge">工程机械+高端装备走强</span></td></tr>
+          <tr class="fund-row"><td colspan="3"><span class="fund-label">关联基金</span><span class="fund-name">暂无对应行业指数基金</span></td></tr>
         </table></div>
       </div>
       <div class="card">
         <h3>🔻 跌幅 BOTTOM 5 <span style="font-size:11px;color:#666;background:#f0f2f5;padding:2px 6px;border-radius:3px;">🧊 截止 11:30</span></h3>
         <div style="overflow-x:auto;"><table>
           <tr><th>排名</th><th>行业</th><th>涨跌幅</th><th>异动原因</th></tr>
-<tr><td>1</td><td>通信</td><td class="sector-down">▼ 10.51%</td><td><span class="reason-badge">AI算力/光模块高位踩踏，通信-10.51%领跌</span></td></tr>
-<tr><td>2</td><td>电子</td><td class="sector-down">▼ 8.48%</td><td><span class="reason-badge">半导体+AI硬件获利盘集中出逃，板块深度回调</span></td></tr>
-<tr><td>3</td><td>机械设备</td><td class="sector-down">▼ 6.7%</td><td><span class="reason-badge">制造业景气预期走弱，通用设备板块大幅杀跌</span></td></tr>
-<tr><td>4</td><td>建筑材料</td><td class="sector-down">▼ 5.96%</td><td><span class="reason-badge">地产链悲观预期发酵，建材板块补跌</span></td></tr>
-<tr><td>5</td><td>医药生物</td><td class="sector-down">▼ 5.72%</td><td><span class="reason-badge">CXO/创新药集体下挫，医药板块失守关键位</span></td></tr>
+          <tr><td>1</td><td>食品饮料</td><td class="sector-down">▼ 1.18%</td><td><span class="reason-badge">白酒/消费白马调整，资金切换至科技</span></td></tr>
+          <tr><td>2</td><td>公用事业</td><td class="sector-down">▼ 0.71%</td><td><span class="reason-badge">红利防御属性退潮</span></td></tr>
+          <tr><td>3</td><td>煤炭</td><td class="sector-down">▼ 0.67%</td><td><span class="reason-badge">高股息板块获利回吐</span></td></tr>
+          <tr><td>4</td><td>农林牧渔</td><td class="sector-down">▼ 0.56%</td><td><span class="reason-badge">养殖板块弱势震荡</span></td></tr>
+          <tr><td>5</td><td>银行</td><td class="sector-down">▼ 0.40%</td><td><span class="reason-badge">红利资产高位滞涨，资金流出</span></td></tr>
         </table></div>
       </div>
     </div>
-</div><!-- ==================== 看板说明 ==================== -->
+  </div><!-- ==================== 看板说明 ==================== -->
 
   <div class="tab-content" id="tab-guide">
 
@@ -1554,7 +1550,7 @@
 
       <p style="font-size:13px;color:#555;line-height:1.8;">
 
-        本页面向 <strong>2026年7月17日（星期五）</strong> 的A股/港股市场。<br><br>
+        本页面向 <strong>2026年12月21日（星期一）</strong> 的A股/港股市场。<br><br>
 
         🕐 <strong>数据时效说明：</strong><br>
         &nbsp;&nbsp;🌅 午盘Tab → 盘中实时行情（⚡标注），前台JS每5秒刷新<br>
@@ -1580,7 +1576,7 @@
 
     投资有风险，决策需谨慎。如需专业投资建议，请咨询持牌证券投资顾问机构。<br>
 
-    Generated by 呆呆 · 徐浩男的智能助理 · 2026-12-18 14:23
+    Generated by 呆呆 · 徐浩男的智能助理 · <span class="gen-date">2026-12-21</span>
 
   </div>
 
@@ -1698,10 +1694,7 @@ function updateAllBadges(st){
 function autoActivateTab(){
   var st=getStatus();
   var tab;
-  if(st.session==='morning')tab='live';
-  else if(st.session==='midday')tab='midday';
-  else if(st.session==='afternoon')tab='live';
-  else tab='close';
+  tab='midday';
   document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
   document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active')});
   var btn=document.querySelector('.tab-btn[data-tab="'+tab+'"]');
